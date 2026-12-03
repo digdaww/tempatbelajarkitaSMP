@@ -1,0 +1,128 @@
+ :root,
+[data-theme="white"] {
+  --bg-gradient: linear-gradient(145deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%);
+  --orb-1: rgba(6, 182, 212, 0.16);
+  --orb-2: rgba(148, 163, 184, 0.24);
+  --glass-surface: rgba(255, 255, 255, 0.74);
+  --glass-surface-strong: rgba(255, 255, 255, 0.88);
+  --glass-banner: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(224, 242, 254, 0.72));
+  --control-bg: rgba(248, 250, 252, 0.9);
+  --ink-title: #0f172a;
+  --ink-core: #1e293b;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --cyan: #0891b2;
+  --cyan-young: #06b6d4;
+  --cyan-soft: rgba(6, 182, 212, 0.14);
+  --cyan-ink: #ffffff;
+  --status-ok: #15803d;
+  --status-bad: #dc2626;
+  --flame: #ea580c;
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --border-highlight: rgba(255, 255, 255, 0.95);
+  --shadow-card:
+    0 12px 30px -6px rgba(15, 23, 42, 0.12),
+    0 4px 10px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  --shadow-dock:
+    0 16px 38px -6px rgba(15, 23, 42, 0.18),
+    0 4px 12px rgba(8, 145, 178, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="black"] {
+  --bg-gradient: linear-gradient(155deg, #05070b 0%, #181d25 50%, #07090e 100%);
+  --orb-1: rgba(6, 182, 212, 0.12);
+  --orb-2: rgba(100, 116, 139, 0.14);
+  --glass-surface: rgba(20, 25, 34, 0.72);
+  --glass-surface-strong: rgba(24, 30, 41, 0.88);
+  --glass-banner: linear-gradient(135deg, rgba(28, 35, 48, 0.88), rgba(15, 34, 45, 0.78));
+  --control-bg: rgba(15, 20, 28, 0.86);
+  --ink-title: #f8fafc;
+  --ink-core: #e2e8f0;
+  --ink-body: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --cyan: #06b6d4;
+  --cyan-young: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.16);
+  --cyan-ink: #04131a;
+  --status-ok: #22c55e;
+  --status-bad: #f87171;
+  --flame: #fb923c;
+  --border-strong: rgba(248, 250, 252, 0.16);
+  --border-highlight: rgba(255, 255, 255, 0.14);
+  --shadow-card:
+    0 16px 36px -6px rgba(0, 0, 0, 0.58),
+    0 6px 14px -2px rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.12);
+  --shadow-dock:
+    0 18px 42px -4px rgba(0, 0, 0, 0.72),
+    0 4px 16px rgba(6, 182, 212, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.16);
+}
+
+:root {
+  --fw-bold: 700;
+  --fw-medium-bold: 600;
+  --fw-normal: 400;
+  --rad-sm: 10px;
+  --rad-md: 14px;
+  --rad-lg: 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--ink-body);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: var(--fw-normal);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+.heading-title {
+  margin: 0;
+  font-weight: var(--fw-bold);
+  color: var(--ink-title);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.core-label {
+  font-weight: var(--fw-medium-bold);
+  color: var(--ink-core);
+  line-height: 1.4;
+}
+
+.body-text {
+  margin: 0;
+  font-weight: var(--fw-normal);
+  color: var(--ink-body);
+}
+
+.text-muted {
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--cyan);
+  outline-offset: 2px;
+}
