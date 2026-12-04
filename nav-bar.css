@@ -1,0 +1,95 @@
+/* ===== Navigasi Dock + Floating Bar (muat SETELAH layout.css) ===== */
+:root {
+  --dock-h: 68px;
+  --bar-h: 52px;
+  --nav-gap: 8px;
+}
+
+/* ruang bawah halaman = dock + floating bar + safe-area */
+.main-wrap {
+  padding-bottom: calc(var(--dock-h) + var(--bar-h) + var(--nav-gap) + 32px + env(safe-area-inset-bottom));
+}
+
+/* ---- Indikator geser di dalam dock ---- */
+.dock-indicator {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 0;
+  height: calc(100% - 14px);
+  border-radius: 18px;
+  background: var(--cyan-soft);
+  border: 1.5px solid var(--cyan);
+  box-shadow: inset 0 1px 0 var(--border-highlight);
+  pointer-events: none;
+  z-index: 0;
+}
+.dock-btn { position: relative; z-index: 1; transition: color 0.2s ease; }
+.liquid-dock.nav-fx-ready .dock-btn.is-active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.dock-btn svg { will-change: transform; }
+
+/* ---- Floating bar di atas dock ---- */
+.float-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom) + var(--dock-h) + var(--nav-gap));
+  z-index: 39;
+  width: min(470px, calc(100% - 22px));
+  min-height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 999px;
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-dock);
+  color: var(--ink-core);
+}
+.float-bar__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+.float-bar__marquee {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: var(--fw-medium-bold);
+}
+.float-bar__marquee.is-scrolling {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+}
+.float-bar__track {
+  display: inline-flex;
+  will-change: transform;
+}
+.float-bar__track span { padding-right: 36px; }
+.float-bar__action {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--cyan);
+  color: var(--cyan-ink);
+  cursor: pointer;
+}

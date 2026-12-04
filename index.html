@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="white">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>tempatbelajarkitaSMP · Kurikulum Merdeka</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M12 24l20-9 20 9-20 9-20-9z' fill='%231e3a5f' stroke='%2306b6d4' stroke-width='2.5'/%3E%3Cpath d='M48 26v11' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M14 40c6-3 13-3 18 0 5-3 12-3 18 0v9c-6-3-13-3-18 0-5-3-12-3-18 0v-9z' fill='%23f8fafc' stroke='%2306b6d4' stroke-width='2.5'/%3E%3Cpath d='M12 13l1.5 3.5L17 18l-3.5 1.5L12 23l-1.5-3.5L7 18l3.5-1.5L12 13z' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="nav-bar.css">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="gsap.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="nav-fx.js" defer></script>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb--one"></div>
+    <div class="bg-orb bg-orb--two"></div>
+  </div>
+
+  <header class="topbar glass-bar">
+    <div class="topbar__left">
+      <span class="brand-title">tempatbelajarkitaSMP</span>
+      <span class="greeting-chip" id="header-greeting">Hai Siswa SMP siap belajar?</span>
+    </div>
+
+    <div class="topbar__right">
+      <button type="button" class="btn-tool glass-control" id="btn-buka-pindai" aria-label="Pindai Foto Soal atau Materi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+        <span class="btn-tool__text">Pindai</span>
+      </button>
+
+      <button type="button" class="btn-icon-only glass-control" id="btn-buka-panduan" aria-label="Buku Panduan" title="Buku Panduan">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: BERANDA -->
+    <section id="view-beranda" class="view is-active" aria-label="Beranda Mata Pelajaran">
+      <div class="section-header glass-banner">
+        <h1 class="heading-title">Mata Pelajaran</h1>
+        <span class="mono badge-count" id="katalog-count">0 / 0 bab</span>
+      </div>
+
+      <div class="glass-panel">
+        <div class="mapel-grid" id="mapel-cards"></div>
+      </div>
+
+      <div class="section-header glass-banner section-header--spaced">
+        <h2 class="heading-title">Klasifikasi Kelas &amp; Pencarian</h2>
+        <button type="button" class="btn-ghost-sm" id="btn-reset-filter">Reset Filter</button>
+      </div>
+
+      <div class="glass-panel filter-panel">
+        <div class="kelas-grid" id="kelas-pills">
+          <button type="button" class="pill-btn is-active" data-kelas="all">Semua</button>
+          <button type="button" class="pill-btn" data-kelas="7">Kelas 7</button>
+          <button type="button" class="pill-btn" data-kelas="8">Kelas 8</button>
+          <button type="button" class="pill-btn" data-kelas="9">Kelas 9</button>
+        </div>
+
+        <div class="field">
+          <label for="input-cari-bab" class="core-label">Cari Bab, Rumus, atau Sumber Materi</label>
+          <input type="search" id="input-cari-bab" class="input-box" placeholder="Contoh: Pythagoras, Recount, SPLDV, Listrik..." autocomplete="off">
+        </div>
+      </div>
+
+      <div id="daftar-bab" class="bab-grid"></div>
+    </section>
+
+    <!-- TAB 2: RANGKUMAN & FLASHCARD -->
+    <section id="view-rangkuman" class="view" aria-label="Rangkuman Materi dan Flashcard">
+      <div class="section-header glass-banner">
+        <h1 class="heading-title">Rangkuman &amp; Flashcard</h1>
+      </div>
+
+      <div class="glass-panel toolbar-panel">
+        <div class="field">
+          <label for="pilih-bab-rangkuman" class="core-label">Pilih Bab Materi</label>
+          <select id="pilih-bab-rangkuman" class="input-box"></select>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" class="pill-btn is-active" id="btn-mode-rangkuman">Rangkuman Lengkap</button>
+          <button type="button" class="pill-btn" id="btn-mode-flashcard">Flashcard Bab</button>
+        </div>
+      </div>
+
+      <article id="rangkuman-box" class="glass-panel reader-panel"></article>
+
+      <div id="flashcard-box" class="glass-panel flashcard-panel hidden">
+        <div class="flashcard-meta">
+          <span class="mono core-label" id="fc-counter">Kartu 1 / 3</span>
+          <span class="mono text-muted" id="fc-bab-label"></span>
+        </div>
+
+        <button type="button" class="flashcard-stage" id="fc-flip-btn" aria-label="Balik Flashcard">
+          <span class="mono flashcard-tag" id="fc-side-label">KONSEP / PERTANYAAN</span>
+          <p class="flashcard-body" id="fc-text"></p>
+          <span class="flashcard-note">Ketuk kartu untuk membalik sisi</span>
+        </button>
+
+        <div class="flashcard-controls">
+          <button type="button" class="btn-secondary" id="btn-fc-prev">Sebelumnya</button>
+          <button type="button" class="btn-secondary" id="btn-fc-flip-action">Balik Kartu</button>
+          <button type="button" class="btn-primary" id="btn-fc-next">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KUIS -->
+    <section id="view-kuis" class="view" aria-label="Kuis Interaktif">
+      <div class="section-header glass-banner">
+        <h1 class="heading-title">Kuis Latihan</h1>
+        <span class="mono timer-box" id="kuis-timer">00:00</span>
+      </div>
+
+      <div id="kuis-setup" class="glass-panel setup-panel">
+        <div class="grid-2">
+          <div class="field">
+            <label for="kuis-filter-kelas" class="core-label">Filter Kelas</label>
+            <select id="kuis-filter-kelas" class="input-box">
+              <option value="all">Semua Kelas (7–9)</option>
+              <option value="7">Kelas 7</option>
+              <option value="8">Kelas 8</option>
+              <option value="9">Kelas 9</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="kuis-filter-mapel" class="core-label">Filter Mata Pelajaran</label>
+            <select id="kuis-filter-mapel" class="input-box">
+              <option value="all">Semua Mata Pelajaran</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="kuis-jumlah-soal" class="core-label">
+              Jumlah Soal (Maks. 30): <strong class="mono" id="kuis-jumlah-val">10</strong>
+            </label>
+            <input type="range" id="kuis-jumlah-soal" min="1" max="30" value="10" class="range-input">
+          </div>
+
+          <div class="field">
+            <label for="kuis-durasi-menit" class="core-label">Batas Waktu (Menit, 0 = Stopwatch)</label>
+            <input type="number" id="kuis-durasi-menit" class="input-box" min="0" max="60" value="10">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="picker-bar">
+            <span class="core-label">Pilih Bab (Bisa Multi-Bab)</span>
+            <div class="row-actions">
+              <button type="button" class="btn-ghost-sm" id="btn-kuis-pilih-semua">Pilih Semua</button>
+              <button type="button" class="btn-ghost-sm" id="btn-kuis-kosongkan">Kosongkan</button>
+            </div>
+          </div>
+          <div id="kuis-bab-list" class="check-grid"></div>
+          <span class="mono text-muted" id="kuis-bank-info">0 soal tersedia</span>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-mulai-kuis">Mulai Kuis Sekarang</button>
+      </div>
+
+      <div id="kuis-play" class="glass-panel hidden">
+        <div class="quiz-status-bar">
+          <span class="mono core-label" id="kuis-no-soal">Soal 1 / 10</span>
+          <span class="mono badge-type" id="kuis-tipe-label">Pilihan Ganda</span>
+        </div>
+        <div id="kuis-pertanyaan-area"></div>
+        <div id="kuis-feedback" class="feedback-panel hidden"></div>
+        <div class="quiz-footer-btns">
+          <button type="button" class="btn-primary" id="btn-cek-kuis">Periksa Jawaban</button>
+          <button type="button" class="btn-secondary hidden" id="btn-lanjut-kuis">Soal Berikutnya</button>
+          <button type="button" class="btn-ghost-sm" id="btn-akhiri-kuis">Selesaikan Kuis</button>
+        </div>
+      </div>
+
+      <div id="kuis-rekap" class="glass-panel hidden"></div>
+    </section>
+
+    <!-- TAB 4: AKUN -->
+    <section id="view-akun" class="view" aria-label="Akun dan Pengaturan">
+      <div id="streak-popup" class="streak-toast hidden" role="status" aria-live="polite">
+        <span class="core-label">Streak Harian Bertambah:</span>
+        <strong class="mono streak-toast__num" id="streak-popup-text">1</strong>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"></path>
+        </svg>
+      </div>
+
+      <div class="glass-panel akun-profile-card">
+        <div class="akun-logo-wrap" id="akun-logo-wrap">
+          <img src="assets/logo.png" alt="Logo tempatbelajarkitaSMP" id="akun-logo-img" class="akun-logo-img">
+        </div>
+
+        <div class="akun-profile-meta">
+          <h1 class="heading-title akun-title">tempatbelajarkitaSMP</h1>
+          <p class="core-label akun-bot-line" id="akun-greeting-card">Hai Siswa SMP siap belajar?</p>
+          <div class="streak-pill" title="Streak belajar harian">
+            <span class="mono streak-pill__val" id="akun-streak-num">0</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="flame-color" aria-hidden="true">
+              <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header glass-banner section-header--spaced">
+        <h2 class="heading-title">Pengaturan Pengguna &amp; Tema</h2>
+      </div>
+
+      <div class="glass-panel settings-panel">
+        <div class="field">
+          <label for="input-nama-pengguna" class="core-label">Nama Akun (Sapaan Otomatis)</label>
+          <div class="row-actions">
+            <input type="text" id="input-nama-pengguna" class="input-box" maxlength="32" placeholder="Contoh: Siswa SMP">
+            <button type="button" class="btn-primary" id="btn-simpan-nama">Simpan</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <div>
+            <div class="core-label">Tema Tampilan Kaca</div>
+            <p class="body-text text-muted">Pilih White-Gray Glass (Cyan Young) atau Black-Gray-Black Glass</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="pill-btn is-active" id="btn-tema-white">White Glass</button>
+            <button type="button" class="pill-btn" id="btn-tema-black">Black Glass</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <div>
+            <div class="core-label">Mode Koneksi Belajar</div>
+            <p class="body-text text-muted">Fokus pengembangan online terlebih dahulu; dukungan offline penuh disiapkan pada tahap berikutnya.</p>
+          </div>
+          <span class="mono badge-type">Online Aktif</span>
+        </div>
+      </div>
+
+      <div class="section-header glass-banner section-header--spaced">
+        <h2 class="heading-title">Riwayat &amp; Library Belajar</h2>
+        <div class="row-actions">
+          <button type="button" class="btn-primary" id="btn-export-txt">Export .txt</button>
+          <button type="button" class="btn-ghost-sm" id="btn-reset-riwayat">Hapus</button>
+        </div>
+      </div>
+
+      <div id="akun-riwayat-list" class="glass-panel riwayat-panel"></div>
+
+      <footer class="akun-sign">
+        <span>*By Digda</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- MODAL PINDAI FOTO -->
+  <dialog id="modal-pindai" class="modal-dialog">
+    <div class="glass-panel modal-box">
+      <div class="modal-top">
+        <h2 class="heading-title">Pindai Foto Soal &amp; Materi</h2>
+        <button type="button" class="btn-ghost-sm" id="btn-tutup-pindai">Tutup</button>
+      </div>
+
+      <div class="modal-content">
+        <div class="field">
+          <label for="pindai-file" class="core-label">Unggah Foto Halaman Buku atau Soal</label>
+          <input type="file" id="pindai-file" accept="image/*" class="input-box">
+        </div>
+
+        <div id="pindai-preview-wrap" class="preview-box hidden">
+          <img id="pindai-preview-img" alt="Pratinjau gambar pindai">
+        </div>
+
+        <div class="row-actions">
+          <button type="button" class="btn-secondary" id="btn-proses-ocr">Baca Teks (OCR)</button>
+          <span class="mono text-muted" id="pindai-status">Siap memindai</span>
+        </div>
+
+        <div class="field">
+          <label for="pindai-teks" class="core-label">Hasil Bacaan OCR (Koreksi Jika Ada Salah Baca Simbol/Rumus)</label>
+          <textarea id="pindai-teks" rows="4" class="input-box textarea-box" placeholder="Hasil bacaan foto muncul di sini, atau tempel teks soal secara langsung"></textarea>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-analisis-pindai">Cocokkan ke Bab &amp; Ringkas</button>
+        <div id="pindai-hasil" class="pindai-result hidden"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL BUKU PANDUAN -->
+  <dialog id="modal-panduan" class="modal-dialog">
+    <div class="glass-panel modal-box">
+      <div class="modal-top">
+        <h2 class="heading-title">Buku Panduan</h2>
+        <button type="button" class="btn-ghost-sm" id="btn-tutup-panduan">Tutup</button>
+      </div>
+
+      <div class="modal-content">
+        <h3 class="core-label guide-heading">1. Sistem Bermain &amp; Belajar</h3>
+        <p class="body-text">Pilih mata pelajaran dan kelas di Beranda, baca Rangkuman terstruktur beserta sumber bukunya, latih daya ingat dengan Flashcard bolak-balik, lalu uji pemahaman lewat Kuis.</p>
+
+        <h3 class="core-label guide-heading">2. Sistem Kuis &amp; Hasil</h3>
+        <p class="body-text">Kuis menyediakan dua format fokus: Pilihan Ganda dan Urutkan langkah dengan tombol Naik/Turun (maksimal 30 soal). Di akhir sesi ditampilkan jumlah jawaban benar, salah, serta durasi pengerjaan.</p>
+
+        <h3 class="core-label guide-heading">3. Akun, Streak Minimalis &amp; Riwayat .txt</h3>
+        <p class="body-text">Atur nama akunmu di tab Akun untuk sapaan otomatis. Aktivitas belajarmu dicatat dengan streak harian minimalis (ikon api) dan dapat diunduh sebagai file <code>.txt</code>.</p>
+
+        <h3 class="core-label guide-heading">4. Pemindai Foto &amp; Fokus Online</h3>
+        <p class="body-text">Pemindai memakai OCR di browser dan pencocokan kata kunci ke bab. Periksa kembali teks OCR sebelum dicocokkan agar akurat. Pengembangan saat ini difokuskan pada mode online terlebih dahulu sebelum dukungan offline penuh.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FLOATING STATUS BAR (di atas dock) -->
+  <div class="float-bar" id="float-bar" role="status" aria-live="polite">
+    <span class="float-bar__icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2V4z"></path>
+        <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8V4z"></path>
+      </svg>
+    </span>
+    <div class="float-bar__marquee" id="float-bar-marquee">
+      <div class="float-bar__track" id="float-bar-track"><span>tempatbelajarkitaSMP</span></div>
+    </div>
+    <button type="button" class="float-bar__action" id="btn-float-aksi" aria-label="Buka Pindai Foto">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path>
+        <path d="M4 12h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- FLOATING LIQUID GLASS DOCK -->
+  <nav class="liquid-dock" aria-label="Menu Navigasi Utama">
+    <button type="button" class="dock-btn is-active" data-tab="beranda">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+      </svg>
+      <span>Beranda</span>
+    </button>
+
+    <button type="button" class="dock-btn" data-tab="rangkuman">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2V4z"></path>
+        <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8V4z"></path>
+      </svg>
+      <span>Rangkuman</span>
+    </button>
+
+    <button type="button" class="dock-btn" data-tab="kuis">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+        <path d="M9 12l2 2 4-4"></path>
+      </svg>
+      <span>Kuis</span>
+    </button>
+
+    <button type="button" class="dock-btn" data-tab="akun">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"></path>
+      </svg>
+      <span>Akun</span>
+    </button>
+  </nav>
+</body>
+</html>
